@@ -1,0 +1,22 @@
+{
+  "koku": {
+    "url": "https://github.com/platex-rehor-bot/koku.git",
+    "upstream": "https://github.com/project-koku/koku.git"
+  },
+  "koku-ui": {
+    "url": "https://github.com/platex-rehor-bot/koku-ui.git",
+    "upstream": "https://github.com/project-koku/koku-ui.git"
+  },
+  "koku-service-operator": {
+    "url": "https://github.com/platex-rehor-bot/koku-service-operator.git",
+    "upstream": "https://github.com/project-koku/koku-service-operator.git"
+  },
+  "nise": {
+    "url": "https://github.com/platex-rehor-bot/nise.git",
+    "upstream": "https://github.com/project-koku/nise.git"
+  },
+  "rbac-mini": {
+    "url": "https://github.com/platex-rehor-bot/rbac-mini.git",
+    "upstream": "https://github.com/project-koku/rbac-mini.git"
+  }
+}

@@ -1,0 +1,26 @@
+workflow: jira-sprint
+runtime: opencode
+provider: rehor-openai
+image:
+  repository: quay.io/pending-konflux-tenant/cost-management-agent-dev
+  tag: pending-konflux-build
+envs:
+- python
+- node
+- browser
+- patternfly-mcp
+- go
+env:
+  BOT_INSTANCE_ID: Zmikund
+  BOT_EXECUTION_ENGINE: coordinator
+preflights:
+- gh-pr-status
+- gl-mr-status
+- id: jira-sprint
+  with:
+    label: rehor-ai-cost-management
+schedule:
+  triggers:
+  - timezone: America/New_York
+    start: 0 9 * * 1-5
+    end: 0 18 * * 1-5
