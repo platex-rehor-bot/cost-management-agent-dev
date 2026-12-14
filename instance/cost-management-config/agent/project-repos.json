@@ -18,5 +18,9 @@
   "rbac-mini": {
     "url": "https://github.com/platex-rehor-bot/rbac-mini.git",
     "upstream": "https://github.com/project-koku/rbac-mini.git"
+  },
+  "koku-metrics-operator": {
+    "url": "https://github.com/platex-rehor-bot/koku-metrics-operator.git",
+    "upstream": "https://github.com/project-koku/koku-metrics-operator.git"
   }
 }
