@@ -1,0 +1,9 @@
+{
+  "repos": [
+    {
+      "name": "cost-management-agent-dev",
+      "upstream": "https://github.com/project-koku/cost-management-agent-dev",
+      "host": "github"
+    }
+  ]
+}

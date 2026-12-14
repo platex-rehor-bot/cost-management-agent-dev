@@ -1,2 +1,49 @@
 # cost-management-agent-dev
-Rehor bot instance for Cost Management
+
+Dispatcher-managed Rehor OpenCode runner for Cost Management.
+
+## Profile
+
+The dispatcher profile lives at `instance/cost-management-config/agent/instance.yaml`.
+The config repository path is `instance/cost-management-config`; keep it aligned with
+the onboarding and dispatcher registration values.
+
+The generated profile initially uses:
+
+- Image: `quay.io/pending-konflux-tenant/cost-management-agent-dev:pending-konflux-build`
+- Workflow: `jira-sprint`
+
+When Konflux publishes the runner image, replace the pending image repository
+and tag in `instance.yaml` with the actual released image before enrolling the
+profile. A placeholder image is not deployable.
+
+## Tier-2 credentials
+
+Profile `sandbox.env` values may contain only non-secret literals or
+dispatcher-rendered Tier-2 references to provisioned Secret names and keys.
+The target Secret must be ESO-synced and labeled `rehor.dev/secret-tier: "2"`,
+and the dispatcher must support secret rendering. Never commit secret values,
+Vault paths, or Tier-1 credentials. See `dev-bot/docs/dispatcher-secrets.md`.
+
+## Build and registration
+
+The runner image is built from this repository root:
+
+```bash
+docker build -f dev-bot/Dockerfile.runner -t <runner-image>:<tag> .
+```
+
+Publish the reviewed image and update the profile to its released tag before
+registering this config repository with the dispatcher. Konflux pipeline files
+are added after Component registration.
+
+## Developer setup
+
+Initialize the exact pinned core submodule:
+
+```bash
+git submodule update --init --recursive dev-bot
+```
+
+Do not use `git submodule update --remote`; profile runtime and runner image
+must use compatible pinned core versions.
